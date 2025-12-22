@@ -162,7 +162,7 @@ main (production)
 | Компонент | Описание | Пример |
 |-----------|----------|--------|
 | `type` | Тип изменения | `feature`, `fix`, `refactor` |
-| `task-id` | ID задачи в трекере | `PROJ-123`, `#456` |
+| `task-id` | ID задачи в трекере (опционально) | `PROJ-123`, `#456` |
 | `short-description` | Краткое описание (kebab-case) | `user-authentication` |
 
 ### 3.2. Типы веток
@@ -182,11 +182,10 @@ main (production)
 ```
 ✓ feature/PROJ-123-user-auth           # Хорошо
 ✓ fix/PROJ-124-null-pointer            # Хорошо  
-✓ feature/123-short-name               # Допустимо (без префикса проекта)
+✓ feature/database-dependency          # Допустимо (без префикса проекта)
 
 ✗ feature/UserAuthentication           # Плохо: PascalCase
 ✗ PROJ-123-user-auth                   # Плохо: нет типа
-✗ feature/user-auth                    # Плохо: нет task-id
 ✗ feature/PROJ-123                     # Плохо: нет описания
 ✗ feature/PROJ-123-implement-user-authentication-with-jwt-tokens-and-refresh-mechanism
                                        # Плохо: слишком длинное
@@ -354,7 +353,7 @@ rules:
 | Code Review | ✅ Обязательно | Минимум 1 approve (2 для критичного кода) |
 | Up-to-date | ✅ Обязательно | Ветка синхронизирована с main |
 | Описание | ✅ Обязательно | Заполнено по шаблону |
-| Linked Task | ✅ Обязательно | Привязана задача из трекера |
+| Linked Task | 🔶 Рекомендуется | Привязана задача из трекера |
 | Tests | ✅ Обязательно | Покрытие не уменьшилось |
 | Self-review | 🔶 Рекомендуется | Автор проверил свой код |
 
